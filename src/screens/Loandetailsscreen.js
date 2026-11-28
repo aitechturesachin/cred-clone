@@ -55,9 +55,7 @@ const OVERDUE_CHARGES = 19879.75;
 const WAIVER_RATE = 0.5; // 50% waiver
 const WAIVER_AMOUNT = Number((OVERDUE_CHARGES * WAIVER_RATE).toFixed(2)); // ₹9,939.88
 const REMAINING_CHARGES = WAIVER_AMOUNT; // exact 50% split → ₹9,939.88
-const OVERDUE_PAY_AMOUNT = Number(
-  (PRINCIPAL_LEFT + REMAINING_CHARGES).toFixed(2)
-); // ₹20,182.88 final settlement
+const OVERDUE_PAY_AMOUNT = 31082; // ₹31,082 total amount
 const OFFER_DEADLINE = '02 Nov 2026';
 // Amount paid shown = total EMI paid − principal left
 const AMOUNT_PAID = TOTAL_EMI_PAID - PRINCIPAL_LEFT;
@@ -263,13 +261,13 @@ const LoanDetailsScreen = ({ navigation, route }) => {
 
           {/* Payment Details — based on 20 paid EMIs (2 overdue) */}
           <View style={styles.paymentDetails}>
-            <View style={styles.paymentRow}>
+            {/* <View style={styles.paymentRow}>
               <View style={styles.paymentLabelRow}>
                 <Ionicons name="checkmark-circle-outline" size={16} color="#999" />
                 <Text style={styles.paymentLabel}>amount paid</Text>
               </View>
               <Text style={styles.paymentValue}>₹{formatAmount(AMOUNT_PAID)}</Text>
-            </View>
+            </View> */}
             <View style={styles.paymentRow}>
               <View style={styles.paymentLabelRow}>
                 <MaterialCommunityIcons name="cash-plus" size={16} color="#00ff88" />
@@ -288,7 +286,7 @@ const LoanDetailsScreen = ({ navigation, route }) => {
                 ₹{formatAmount(OVERDUE_CHARGES)}
               </Text>
             </View>
-            <View style={styles.paymentRow}>
+            {/* <View style={styles.paymentRow}>
               <View style={styles.paymentLabelRow}>
                 <Ionicons name="pricetag" size={16} color="#00ff88" />
                 <Text style={styles.paymentLabel}>50% waiver</Text>
@@ -305,7 +303,7 @@ const LoanDetailsScreen = ({ navigation, route }) => {
               <Text style={[styles.paymentValue, styles.paymentValueOrange]}>
                 ₹{formatAmount(REMAINING_CHARGES)}
               </Text>
-            </View>
+            </View> */}
             <View style={[styles.paymentRow, styles.paymentRowTotal]}>
               <View style={styles.paymentLabelRow}>
                 <Ionicons name="card-outline" size={18} color="#fff" />
@@ -318,13 +316,29 @@ const LoanDetailsScreen = ({ navigation, route }) => {
                 </Text>
               </View>
             </View>
-            <View style={styles.settlementNoteRow}>
+            <Text
+              style={{
+                fontSize: 11,
+                fontWeight: '700',
+                color: '#fff',
+                backgroundColor: '#ff6b35',
+                alignSelf: 'flex-start',
+                paddingHorizontal: 6,
+                paddingVertical: 2,
+                borderRadius: 4,
+                overflow: 'hidden',
+                marginTop: 6,
+              }}
+            >
+              Settlement offer expired
+            </Text>
+            {/* <View style={styles.settlementNoteRow}>
               <Ionicons name="warning" size={14} color="#ff6b35" />
               <Text style={styles.settlementNoteText}>
                 Final offer — pay before {OFFER_DEADLINE} to avoid a lined up
                 account
               </Text>
-            </View>
+            </View> */}
           </View>
         </View>
 
@@ -600,7 +614,7 @@ const LoanDetailsScreen = ({ navigation, route }) => {
               </View>
               <View style={styles.paySheetForeclosureInfo}>
                 <Text style={styles.paySheetForeclosureLabel}>LOAN FORECLOSURE</Text>
-                <Text style={styles.paySheetForeclosureAmount}>₹{formatAmount(7058.95)}</Text>
+                <Text style={styles.paySheetForeclosureAmount}>₹{formatAmount(OVERDUE_PAY_AMOUNT)}</Text>
               </View>
             </View>
 
@@ -648,7 +662,7 @@ const LoanDetailsScreen = ({ navigation, route }) => {
               <View style={styles.paySheetNetPayable}>
                 <Text style={styles.paySheetNetLabel}>net payable</Text>
                 <View style={styles.paySheetNetRow}>
-                  <Text style={styles.paySheetNetAmount}>₹{formatAmount(7058.95)}</Text>
+                  <Text style={styles.paySheetNetAmount}>₹{formatAmount(OVERDUE_PAY_AMOUNT)}</Text>
                   <Ionicons name="chevron-forward" size={18} color="#666" />
                 </View>
               </View>

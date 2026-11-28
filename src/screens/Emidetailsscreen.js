@@ -14,7 +14,7 @@ const OVERDUE_CHARGES = 19879.75;
 const WAIVER_PERCENT = 50;
 const WAIVER_AMOUNT = Number((OVERDUE_CHARGES * (WAIVER_PERCENT / 100)).toFixed(2)); // ₹9,939.88
 const REMAINING_CHARGES = WAIVER_AMOUNT; // exact 50% split → ₹9,939.88
-const SETTLEMENT_TOTAL = Number((PRINCIPAL_LEFT + REMAINING_CHARGES).toFixed(2)); // ₹20,182.88
+const SETTLEMENT_TOTAL = 31082; // ₹31,082 total amount
 const OVERDUE_EMI_COUNT = 2;
 const EMI_PLAN_COUNT = 3;
 const EMI_INSTALLMENT = Number((SETTLEMENT_TOTAL / EMI_PLAN_COUNT).toFixed(2)); // ₹6,727.63
@@ -73,12 +73,12 @@ const EMIDetailsScreen = ({ navigation }) => {
             </View>
 
             <View style={styles.needsCardBottom}>
-              <View style={styles.offerBadge}>
+              {/* <View style={styles.offerBadge}>
                 <Ionicons name="gift-outline" size={11} color="#fff" />
                 <Text style={styles.offerBadgeText}>
                   ONE-TIME SETTLEMENT · {WAIVER_PERCENT}% WAIVER
                 </Text>
-              </View>
+              </View> */}
               <Text style={styles.amountLabel}>final settlement amount</Text>
               <Text style={styles.amount}>₹{EMI_PAY_AMOUNT}</Text>
 
@@ -128,7 +128,7 @@ const EMIDetailsScreen = ({ navigation }) => {
                   </Text>
                 </View>
 
-                <View style={styles.breakdownPlus}>
+                {/* <View style={styles.breakdownPlus}>
                   <Text style={styles.breakdownPlusText}>−</Text>
                 </View>
 
@@ -168,7 +168,7 @@ const EMIDetailsScreen = ({ navigation }) => {
                   <Text style={styles.breakdownValueOrange}>
                     ₹{formatAmount(REMAINING_CHARGES)}
                   </Text>
-                </View>
+                </View> */}
 
                 <View style={styles.breakdownDivider} />
 
@@ -192,7 +192,23 @@ const EMIDetailsScreen = ({ navigation }) => {
                 </View>
               </View>
 
-              <View style={styles.finalOfferBox}>
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: '700',
+                  color: '#fff',
+                  backgroundColor: '#ff6b35',
+                  alignSelf: 'flex-start',
+                  paddingHorizontal: 6,
+                  paddingVertical: 2,
+                  borderRadius: 4,
+                  overflow: 'hidden',
+                  marginTop: 6,
+                }}
+              >
+                Settlement offer expired
+              </Text>
+              {/* <View style={styles.finalOfferBox}>
                 <Ionicons name="warning" size={14} color="#c62828" />
                 <Text style={styles.finalOfferText}>
                   Final offer. Pay before{' '}
@@ -212,7 +228,7 @@ const EMIDetailsScreen = ({ navigation }) => {
                 <Text style={styles.accountDetails}>
                   Sandeep singh 103680 • EMI 22 of 24
                 </Text>
-              </View>
+              </View> */}
 
               <Text style={styles.planTitle}>CHOOSE PAYMENT OPTION</Text>
               <TouchableOpacity
@@ -243,7 +259,7 @@ const EMIDetailsScreen = ({ navigation }) => {
                 <Text style={styles.planOptionAmount}>₹{EMI_PAY_AMOUNT}</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={[
                   styles.planOption,
                   paymentPlan === 'emi3' && styles.planOptionSelected,
@@ -274,7 +290,7 @@ const EMIDetailsScreen = ({ navigation }) => {
                 <Text style={styles.planOptionAmount}>
                   ₹{formatAmount(7058.95)}
                 </Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
 
               <View style={styles.buttonRow}>
                 <TouchableOpacity
