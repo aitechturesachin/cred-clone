@@ -51,11 +51,13 @@ const formatAmount = (value, decimals = 2) =>
 const TOTAL_EMI_PAID = PAID_EMI_COUNT * EMI_AMOUNT; // ₹1,02,420.00
 // CRED CASH one-time settlement (matches EMI Details)
 const PRINCIPAL_LEFT = 10243;
-const OVERDUE_CHARGES = 19879.75;
+// Overdue charges: mar '26 ₹12,600.60 + apr '26 ₹11,040.87
+const OVERDUE_CHARGES = 23641.47;
 const WAIVER_RATE = 0.5; // 50% waiver
-const WAIVER_AMOUNT = Number((OVERDUE_CHARGES * WAIVER_RATE).toFixed(2)); // ₹9,939.88
-const REMAINING_CHARGES = WAIVER_AMOUNT; // exact 50% split → ₹9,939.88
-const OVERDUE_PAY_AMOUNT = 31082; // ₹31,082 total amount
+const WAIVER_AMOUNT = Math.round(OVERDUE_CHARGES * WAIVER_RATE * 100) / 100; // ₹11,820.74
+const REMAINING_CHARGES = Number((OVERDUE_CHARGES - WAIVER_AMOUNT).toFixed(2)); // ₹11,820.73
+// Offer expired (waiver hidden) → principal + full overdue charges
+const OVERDUE_PAY_AMOUNT = Number((PRINCIPAL_LEFT + OVERDUE_CHARGES).toFixed(2)); // ₹33,884.47
 const OFFER_DEADLINE = '02 Nov 2026';
 // Amount paid shown = total EMI paid − principal left
 const AMOUNT_PAID = TOTAL_EMI_PAID - PRINCIPAL_LEFT;

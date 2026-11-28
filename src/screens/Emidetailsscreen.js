@@ -10,11 +10,13 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 // CRED CASH one-time settlement (50% waiver on overdue charges)
 const PRINCIPAL_LEFT = 10243;
-const OVERDUE_CHARGES = 19879.75;
+// Overdue charges: mar '26 ₹12,600.60 + apr '26 ₹11,040.87
+const OVERDUE_CHARGES = 23641.47;
 const WAIVER_PERCENT = 50;
-const WAIVER_AMOUNT = Number((OVERDUE_CHARGES * (WAIVER_PERCENT / 100)).toFixed(2)); // ₹9,939.88
-const REMAINING_CHARGES = WAIVER_AMOUNT; // exact 50% split → ₹9,939.88
-const SETTLEMENT_TOTAL = 31082; // ₹31,082 total amount
+const WAIVER_AMOUNT = Math.round(OVERDUE_CHARGES * WAIVER_PERCENT) / 100; // ₹11,820.74
+const REMAINING_CHARGES = Number((OVERDUE_CHARGES - WAIVER_AMOUNT).toFixed(2)); // ₹11,820.73
+// Offer expired (waiver hidden) → principal + full overdue charges
+const SETTLEMENT_TOTAL = Number((PRINCIPAL_LEFT + OVERDUE_CHARGES).toFixed(2)); // ₹33,884.47
 const OVERDUE_EMI_COUNT = 2;
 const EMI_PLAN_COUNT = 3;
 const EMI_INSTALLMENT = Number((SETTLEMENT_TOTAL / EMI_PLAN_COUNT).toFixed(2)); // ₹6,727.63

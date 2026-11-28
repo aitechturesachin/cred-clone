@@ -125,18 +125,17 @@ const EMI_SCHEDULE = [
     statusType: "late",
     amount: "₹5,121",
   },
-
   {
     date: "02 mar '26",
     statusType: "overdue",
-    overdueCharges: "₹11,040.60",
-    amount: "₹16,161.60",
+    overdueCharges: "₹12,600.60",
+    amount: "₹17,721.60",
   },
   {
     date: "02 apr '26",
     statusType: "overdue",
-    overdueCharges: "₹9,800.87",
-    amount: "₹14,921.87",
+    overdueCharges: "₹11,040.87",
+    amount: "₹16,161.87",
   },
   {
     date: "02 may '26",
