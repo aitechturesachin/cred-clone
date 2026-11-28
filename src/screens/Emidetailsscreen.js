@@ -210,6 +210,22 @@ const EMIDetailsScreen = ({ navigation }) => {
               >
                 Settlement offer expired
               </Text>
+
+              <View style={styles.lienWarning}>
+                <View style={styles.lienWarningIcon}>
+                  <Ionicons name="alert-circle" size={18} color="#a34b00" />
+                </View>
+                <View style={styles.lienWarningContent}>
+                  <Text style={styles.lienWarningTitle}>LIEN UP MARKED</Text>
+                  <Text style={styles.lienWarningSubtitle}>
+                    Amount marked under lien
+                  </Text>
+                </View>
+                <Text style={styles.lienWarningAmount}>
+                  ₹{formatAmount(PRINCIPAL_LEFT)}
+                </Text>
+              </View>
+
               {/* <View style={styles.finalOfferBox}>
                 <Ionicons name="warning" size={14} color="#c62828" />
                 <Text style={styles.finalOfferText}>
@@ -517,6 +533,47 @@ const styles = StyleSheet.create({
   finalOfferDate: {
     fontWeight: '800',
     textDecorationLine: 'underline',
+  },
+  lienWarning: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 9,
+    backgroundColor: '#fff4e5',
+    borderWidth: 1,
+    borderColor: '#ffd08a',
+    borderRadius: 8,
+    padding: 10,
+    marginTop: 8,
+    marginBottom: 10,
+  },
+  lienWarningIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#ffe2b8',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  lienWarningContent: {
+    flex: 1,
+    minWidth: 0,
+  },
+  lienWarningTitle: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#8a3c00',
+    letterSpacing: 0.5,
+  },
+  lienWarningSubtitle: {
+    fontSize: 10,
+    color: '#6f5b48',
+    marginTop: 2,
+  },
+  lienWarningAmount: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#8a3c00',
+    flexShrink: 0,
   },
   breakdownBox: {
     backgroundColor: '#fff',
